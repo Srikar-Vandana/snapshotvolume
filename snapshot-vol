@@ -1,0 +1,24 @@
+Snapshot vol from one region to the other:
+
+1] Create an EC2 instance -> Create an extra vol 5gib [data-vol] -> In default 10gib [root-vol]
+2] select data-vol -> attach vol /dev/sdb
+CLI:
+df -h
+mkdir /data
+lsblk
+mkfs.ext4 /dev/nvme1n1
+mount /dev/nvme1n1 /data/
+cd /data/
+touch pooja{1..100}.txt
+ll
+
+AWS:
+create vol from the snapshot -> valid - data vol -> create 5gib -> now create vol from the snapshot 1b [snap-vol] 
+copy snapshot -> ohio -> create vol from that snapshot -> Create an ec2 instance  -> now add that vol to this instance 
+
+CLI:
+lsblk
+mkdir /prod-data
+mount /dev/nvme1n1 /prod-data
+cd /prod-data/
+ll
